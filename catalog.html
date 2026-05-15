@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=393, initial-scale=1.0">
+    <title>Каталог</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <a href="catalog.html"><img src="icon/logo.svg" alt="Завснар" class="logo__text-img"></a>
+            </div>            <div class="search-bar">
+                <input type="text" class="search-bar__input">
+                <div class="search-bar__button">
+                    <img src="icon/search.svg" alt="Поиск" class="search-bar__icon">
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="request.html" class="nav__item">
+                    <img src="icon/CardChecklist.svg" alt="" class="nav__icon">
+                    <span class="nav__text">Заявка</span>
+                </a>
+                <a href="profile.html" class="nav__item">
+                    <img src="icon/PersonCircle.svg" alt="" class="nav__icon">
+                    <span class="nav__text">Кабинет</span>
+                </a>
+                <a href="journal.html" class="nav__item">
+                    <img src="icon/Journal.svg" alt="" class="nav__icon">
+                    <span class="nav__text">Журнал</span>
+                </a>
+            </nav>
+        </header>
+    <main class="catalog">
+        <div class="controls">
+            <button class="btn-filter">
+                <img src="icon/filters.svg" alt="">
+                <span>Фильтры</span>
+            </button>
+        </div>
+        <div class="product-list">
+            <!-- В наличии -->
+            <div class="product-card">
+                <div class="product-card__image"></div>
+                <div class="product-card__info">
+                    <div class="product-card__title-group">
+                        <h3 class="product-card__title"><a href="product.html" class="product-card__link">Название</a></h3>
+                        <div class="status status--available">                            <svg class="status__icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M11.0263 7.33333L8.66634 4.97333L9.60634 4.03333L11.0197 5.44666L13.8463 2.62L14.7863 3.56L11.0263 7.33333ZM7.33301 4.66666H1.33301V6H7.33301V4.66666ZM13.9997 8.94L13.0597 8L11.333 9.72666L9.60634 8L8.66634 8.94L10.393 10.6667L8.66634 12.3933L9.60634 13.3333L11.333 11.6067L13.0597 13.3333L13.9997 12.3933L12.273 10.6667L13.9997 8.94ZM7.33301 10H1.33301V11.3333H7.33301V10Z"/></svg>
+                            <span class="status__text">в наличии 1шт</span>
+                        </div>
+                    </div>
+                    <button class="btn-buy">В ЗАЯВКУ</button>
+                </div>
+            </div>
+
+            <!-- Зарезервировано -->
+            <div class="product-card">
+                <div class="product-card__image"></div>
+                <div class="product-card__info">
+                    <div class="product-card__title-group">
+                        <h3 class="product-card__title"><a href="product.html" class="product-card__link">Название</a></h3>
+                        <div class="status status--reserved">                            <svg class="status__icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M11.0263 7.33333L8.66634 4.97333L9.60634 4.03333L11.0197 5.44666L13.8463 2.62L14.7863 3.56L11.0263 7.33333ZM7.33301 4.66666H1.33301V6H7.33301V4.66666ZM13.9997 8.94L13.0597 8L11.333 9.72666L9.60634 8L8.66634 8.94L10.393 10.6667L8.66634 12.3933L9.60634 13.3333L11.333 11.6067L13.0597 13.3333L13.9997 12.3933L12.273 10.6667L13.9997 8.94ZM7.33301 10H1.33301V11.3333H7.33301V10Z"/></svg>
+                            <span class="status__text">зарезервировано 1шт</span>
+                        </div>
+                    </div>
+                    <button class="btn-buy" disabled>В ЗАЯВКУ</button>
+                </div>
+            </div>
+
+            <!-- Выдано -->
+            <div class="product-card">
+                <div class="product-card__image"></div>
+                <div class="product-card__info">
+                    <div class="product-card__title-group">
+                        <h3 class="product-card__title"><a href="product.html" class="product-card__link">Название</a></h3>
+                        <div class="status status--issued">                            <svg class="status__icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M11.0263 7.33333L8.66634 4.97333L9.60634 4.03333L11.0197 5.44666L13.8463 2.62L14.7863 3.56L11.0263 7.33333ZM7.33301 4.66666H1.33301V6H7.33301V4.66666ZM13.9997 8.94L13.0597 8L11.333 9.72666L9.60634 8L8.66634 8.94L10.393 10.6667L8.66634 12.3933L9.60634 13.3333L11.333 11.6067L13.0597 13.3333L13.9997 12.3933L12.273 10.6667L13.9997 8.94ZM7.33301 10H1.33301V11.3333H7.33301V10Z"/></svg>
+                            <span class="status__text">выдано 1шт</span>
+                        </div>
+                    </div>
+                    <button class="btn-buy" disabled>В ЗАЯВКУ</button>
+                </div>
+            </div>
+        </div>
+             
+        <div class="pagination">
+            <button class="pagination__btn">Вперед</button>
+            <button class="pagination__btn pagination__btn--active">1</button>
+            <button class="pagination__btn">2</button>
+            <button class="pagination__btn">3</button>
+            <span class="pagination__dots">...</span>
+            <button class="pagination__btn">10</button>
+            <button class="pagination__btn">Назад</button>
+        </div>
+    </main>
+    <div class="modal" id="filterModal">
+        <div class="modal__content">
+            <button class="modal__close" id="closeModal">&times;</button>
+            <h2 class="modal__title">Фильтры</h2>
+            
+            <div class="filter-section">
+                <h3 class="filter-section__title">Категория</h3>
+                <div class="category-list">
+                    <div class="category-item" data-category="ropes">Веревки и репшнуры</div>
+                    <div class="category-item" data-category="transporters">Транспортники</div>
+                    <div class="category-item" data-category="carabiners">Карабины</div>
+                    <div class="category-item" data-category="kitchen">Кухня</div>
+                    <div class="category-item" data-category="bivouac">Бивуачное</div>
+                    <div class="category-item" data-category="other">Другое</div>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3 class="filter-section__title">Наличие</h3>
+                <div class="checkbox-list">
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="status" value="available">
+                        <span class="checkbox-custom"></span>
+                        В наличии
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="status" value="reserved">
+                        <span class="checkbox-custom"></span>
+                        Забронировано
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="status" value="issued">
+                        <span class="checkbox-custom"></span>
+                        На руках
+                    </label>
+                </div>
+            </div>
+
+            <div class="modal__actions">
+                <button class="btn-apply" id="applyFilters">Применить фильтры</button>
+                <button class="btn-clear" id="clearFilters">Очистить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно количества -->
+    <div class="modal" id="quantityModal">
+        <div class="modal__content">
+            <button class="modal__close" id="closeQuantityModal">&times;</button>
+            <div id="quantityStep">
+                <h2 class="modal__title">Укажите количество</h2>
+                <div class="status status--available modal-status">
+                    <svg class="status__icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M11.0263 7.33333L8.66634 4.97333L9.60634 4.03333L11.0197 5.44666L13.8463 2.62L14.7863 3.56L11.0263 7.33333ZM7.33301 4.66666H1.33301V6H7.33301V4.66666ZM13.9997 8.94L13.0597 8L11.333 9.72666L9.60634 8L8.66634 8.94L10.393 10.6667L8.66634 12.3933L9.60634 13.3333L11.333 11.6067L13.0597 13.3333L13.9997 12.3933L12.273 10.6667L13.9997 8.94ZM7.33301 10H1.33301V11.3333H7.33301V10Z"/></svg>
+                    <span class="status__text">в наличии <span id="maxQuantity">10</span>шт</span>
+                </div>
+                
+                <div class="counter">
+                    <button class="counter__btn" id="minusBtn">−</button>
+                    <input type="number" class="counter__input" id="quantityInput" value="1">
+                    <button class="counter__btn" id="plusBtn">+</button>
+                </div>
+                <div class="error-message" id="quantityError">Введено неверное значение</div>
+
+                <button class="btn-apply" id="addToRequestBtn">Добавить в заявку</button>
+            </div>
+            
+            <div id="successStep" style="display: none; text-align: center;">
+                <h2 class="modal__title" style="margin-top: 20px;">Добавлено в заявку!</h2>
+                <button class="btn-apply" id="okBtn">Ок</button>
+            </div>
+        </div>
+    </div>
+
+    </div>
+    <script src="catalog.js"></script>
+</body></html>

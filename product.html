@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завснар - Карточка снаряжения</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <a href="catalog.html"><img src="icon/logo.svg" alt="Завснар" class="logo__text-img"></a>
+            </div>            <div class="search-bar">
+                <input type="text" class="search-bar__input">
+                <div class="search-bar__button">
+                    <img src="icon/search.svg" alt="Поиск" class="search-bar__icon">
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="request.html" class="nav__item">
+                    <img src="icon/CardChecklist.svg" alt="" class="nav__icon">
+                    <span class="nav__text">Заявка</span>
+                </a>
+                <a href="profile.html" class="nav__item">
+                    <img src="icon/PersonCircle.svg" alt="" class="nav__icon">
+                    <span class="nav__text">Кабинет</span>
+                </a>
+                <a href="journal.html" class="nav__item">
+                    <img src="icon/Journal.svg" alt="" class="nav__icon">
+                    <span class="nav__text">Журнал</span>
+                </a>
+            </nav>
+        </header>
+
+        <main class="product-page">
+            <a href="catalog.html" class="btn-back">
+                <img src="icon/arrow-left.svg" alt="">
+                <span>Назад</span>
+            </a>
+
+            <section class="product-detail">
+                <div class="product-card">
+                    <div class="product-card__image">
+                        <img src="icon/rope-example.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                    </div>
+                    <div class="product-card__info">
+                        <div class="product-card__title-group">
+                            <h1 class="product-card__title">Веревка рыжая 70м, №1, статическая</h1>
+                            <div class="status status--available">
+                                <svg class="status__icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M11.0263 7.33333L8.66634 4.97333L9.60634 4.03333L11.0197 5.44666L13.8463 2.62L14.7863 3.56L11.0263 7.33333ZM7.33301 4.66666H1.33301V6H7.33301V4.66666ZM13.9997 8.94L13.0597 8L11.333 9.72666L9.60634 8L8.66634 8.94L10.393 10.6667L8.66634 12.3933L9.60634 13.3333L11.333 11.6067L13.0597 13.3333L13.9997 12.3933L12.273 10.6667L13.9997 8.94ZM7.33301 10H1.33301V11.3333H7.33301V10Z"/></svg>
+                                <span class="status__text">в наличии 1шт</span>
+                            </div>
+                        </div>
+                        <button class="btn-buy">В ЗАЯВКУ</button>
+                    </div>
+                </div>
+
+                <div class="product-description">
+                    <h2 class="section-title">Описание</h2>
+                    <p class="description-text">
+                        Веревка рыжая 70м, №1, статическая. Год и месяц выпуска 05/2020. Год и месяц введения в эксплуатацию: 05/2022
+                    </p>
+                </div>
+
+                <div class="product-history">
+                    <h2 class="section-title">История</h2>
+                    <div class="table-container">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Дата выдачи/сдачи</th>
+                                    <th>Пользователь</th>
+                                    <th>Комментарий</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shortHistoryBody">
+                                <tr>
+                                    <td>01.01.2025 / 15.01.2025</td>
+                                    <td>Усольцева Е.А.</td>
+                                    <td>УТЛ Баджейский</td>
+                                </tr>
+                                <tr>
+                                    <td>10.12.2024 / 25.12.2024</td>
+                                    <td>Иванов И.И.</td>
+                                    <td>Выход в пещеру</td>
+                                </tr>
+                                <tr>
+                                    <td>01.11.2024 / 15.11.2024</td>
+                                    <td>Петров П.П.</td>
+                                    <td>Тренировка</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <button class="btn-show-all" id="openHistoryModal">Посмотреть всю историю</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Модальное окно истории -->
+        <div class="modal" id="historyModal">
+            <div class="modal__content modal__content--large">
+                <button class="modal__close" id="closeHistoryModal">&times;</button>
+                <h2 class="modal__title">Полная история использования</h2>
+                <div class="table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Дата выдачи/сдачи</th>
+                                <th>Пользователь</th>
+                                <th>Комментарий</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fullHistoryBody">
+                            <!-- Сюда будут подгружаться строки через JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <button class="btn-apply" id="loadMoreBtn">Показать больше</button>
+            </div>
+        </div>
+
+        <!-- Модальное окно количества (переиспользуем из каталога) -->
+        <div class="modal" id="quantityModal">
+            <div class="modal__content">
+                <button class="modal__close" id="closeQuantityModal">&times;</button>
+                <div id="quantityStep">
+                    <h2 class="modal__title">Укажите количество</h2>
+                    <div class="status status--available modal-status">
+                        <svg class="status__icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M11.0263 7.33333L8.66634 4.97333L9.60634 4.03333L11.0197 5.44666L13.8463 2.62L14.7863 3.56L11.0263 7.33333ZM7.33301 4.66666H1.33301V6H7.33301V4.66666ZM13.9997 8.94L13.0597 8L11.333 9.72666L9.60634 8L8.66634 8.94L10.393 10.6667L8.66634 12.3933L9.60634 13.3333L11.333 11.6067L13.0597 13.3333L13.9997 12.3933L12.273 10.6667L13.9997 8.94ZM7.33301 10H1.33301V11.3333H7.33301V10Z"/></svg>
+                        <span class="status__text">в наличии <span id="maxQuantity">10</span>шт</span>
+                    </div>
+                    <div class="counter">
+                        <button class="counter__btn" id="minusBtn">−</button>
+                        <input type="number" class="counter__input" id="quantityInput" value="1">
+                        <button class="counter__btn" id="plusBtn">+</button>
+                    </div>
+                    <button class="btn-apply" id="addToRequestBtn">Добавить в заявку</button>
+                </div>
+                <div id="successStep" style="display: none; text-align: center;">
+                    <h2 class="modal__title" style="margin-top: 20px;">Добавлено в заявку!</h2>
+                    <button class="btn-apply" id="okBtn">Ок</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="product.js"></script>
+</body>
+</html>

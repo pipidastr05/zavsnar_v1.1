@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завснар - Заявка</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <a href="catalog.html"><img src="icon/logo.svg" alt="Завснар" class="logo__text-img"></a>
+            </div>            <div class="search-bar">
+                <input type="text" class="search-bar__input">
+                <div class="search-bar__button">
+                    <img src="icon/search.svg" alt="Поиск" class="search-bar__icon">
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="request.html" class="nav__item">
+                    <img src="icon/CardChecklist.svg" alt="" class="nav__icon">
+                    <span class="nav__text">Заявка</span>
+                </a>
+                <a href="profile.html" class="nav__item">
+                    <img src="icon/PersonCircle.svg" alt="" class="nav__icon">
+                    <span class="nav__text">Кабинет</span>
+                </a>
+                <a href="journal.html" class="nav__item">
+                    <img src="icon/Journal.svg" alt="" class="nav__icon">
+                    <span class="nav__text">Журнал</span>
+                </a>
+            </nav>
+        </header>
+
+        <main class="request-page">
+            <h1 class="page-title">Заявка</h1>
+
+            <div class="product-list" id="requestList">
+                <!-- Карточка 1 -->
+                <div class="product-card request-card" data-id="1" data-max="1">
+                    <div class="product-card__image"></div>
+                    <div class="product-card__info">
+                        <div class="product-card__title-group">
+                            <h3 class="product-card__title">Название</h3>
+                            <div class="status status--available">
+                                <svg class="status__icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M11.0263 7.33333L8.66634 4.97333L9.60634 4.03333L11.0197 5.44666L13.8463 2.62L14.7863 3.56L11.0263 7.33333ZM7.33301 4.66666H1.33301V6H7.33301V4.66666ZM13.9997 8.94L13.0597 8L11.333 9.72666L9.60634 8L8.66634 8.94L10.393 10.6667L8.66634 12.3933L9.60634 13.3333L11.333 11.6067L13.0597 13.3333L13.9997 12.3933L12.273 10.6667L13.9997 8.94ZM7.33301 10H1.33301V11.3333H7.33301V10Z"/></svg>
+                                <span class="status__text">в наличии 1шт</span>
+                            </div>
+                        </div>
+                        <div class="request-controls">
+                            <div class="counter">
+                                <button class="counter__btn minus-btn">−</button>
+                                <input type="number" class="counter__input" value="1" readonly>
+                                <button class="counter__btn plus-btn">+</button>
+                            </div>
+                            <button class="btn-delete">
+                                <img src="icon/trash.svg" alt="Удалить">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="product-card request-card" data-id="2" data-max="5">
+                    <div class="product-card__image"></div>
+                    <div class="product-card__info">
+                        <div class="product-card__title-group">
+                            <h3 class="product-card__title">Название</h3>
+                            <div class="status status--available">
+                                <svg class="status__icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M11.0263 7.33333L8.66634 4.97333L9.60634 4.03333L11.0197 5.44666L13.8463 2.62L14.7863 3.56L11.0263 7.33333ZM7.33301 4.66666H1.33301V6H7.33301V4.66666ZM13.9997 8.94L13.0597 8L11.333 9.72666L9.60634 8L8.66634 8.94L10.393 10.6667L8.66634 12.3933L9.60634 13.3333L11.333 11.6067L13.0597 13.3333L13.9997 12.3933L12.273 10.6667L13.9997 8.94ZM7.33301 10H1.33301V11.3333H7.33301V10Z"/></svg>
+                                <span class="status__text">в наличии 5шт</span>
+                            </div>
+                        </div>                        <div class="request-controls">
+                            <div class="counter">
+                                <button class="counter__btn minus-btn">−</button>
+                                <input type="number" class="counter__input" value="1" readonly>
+                                <button class="counter__btn plus-btn">+</button>
+                            </div>
+                            <button class="btn-delete">
+                                <img src="icon/trash.svg" alt="Удалить">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comment-section">
+                <label class="comment-label">Оставьте комментарий (куда и зачем)</label>
+                <textarea class="comment-input" id="commentInput" placeholder="Введите комментарий..."></textarea>
+                <div class="error-message" id="commentError">Обязательно для заполнения</div>
+            </div>
+
+            <button class="btn-apply btn-reserve" id="reserveBtn" disabled>Зарезервировать</button>
+        </main>
+
+        <!-- Модальное окно подтверждения удаления -->
+        <div class="modal" id="deleteModal">
+            <div class="modal__content">
+                <h2 class="modal__title">Вы точно хотите удалить эту позицию из заявки?</h2>
+                <div class="modal__actions">
+                    <button class="btn-apply" id="confirmDelete">Да</button>
+                    <button class="btn-clear" id="cancelDelete">Нет</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно успеха -->
+        <div class="modal" id="successModal">
+            <div class="modal__content">
+                <h2 class="modal__title">Заявка отправлена!</h2>
+                <button class="btn-apply" id="closeSuccess">Ок</button>
+            </div>
+        </div>
+    </div>
+    <script src="request.js"></script>
+</body>
+</html>

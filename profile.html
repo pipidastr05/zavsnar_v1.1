@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завснар - Личный кабинет</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <a href="catalog.html"><img src="icon/logo.svg" alt="Завснар" class="logo__text-img"></a>
+            </div>
+            <div class="search-bar">
+                <input type="text" class="search-bar__input">
+                <div class="search-bar__button">
+                    <img src="icon/search.svg" alt="Поиск" class="search-bar__icon">
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="request.html" class="nav__item">
+                    <img src="icon/CardChecklist.svg" alt="" class="nav__icon">
+                    <span class="nav__text">Заявка</span>
+                </a>
+                <a href="profile.html" class="nav__item">
+                    <img src="icon/PersonCircle.svg" alt="" class="nav__icon">
+                    <span class="nav__text">Кабинет</span>
+                </a>
+                <a href="journal.html" class="nav__item">
+                    <img src="icon/Journal.svg" alt="" class="nav__icon">
+                    <span class="nav__text">Журнал</span>
+                </a>
+            </nav>
+        </header>
+
+        <main class="profile-page">
+            <h1 class="page-title">Личный кабинет</h1>
+
+            <section class="user-info">
+                <div class="user-info__avatar"></div>
+                <div class="user-info__details">
+                    <p class="user-info__name">Фамилия</p>
+                    <p class="user-info__name">Имя</p>
+                    <p class="user-info__name">Отчество</p>
+                    <a href="#" class="user-info__edit">изменить данные</a>
+                </div>
+            </section>
+
+            <section class="profile-section">
+                <h2 class="section-title">Зарезервированное снаряжение</h2>
+                <div class="product-list">
+                    <div class="product-card">
+                        <div class="product-card__image"></div>
+                        <div class="product-card__info">
+                            <div class="product-card__title-group">
+                                <h3 class="product-card__title"><a href="product.html" class="product-card__link">Название</a></h3>
+                                <div class="status status--reserved">
+                                    <svg class="status__icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M11.0263 7.33333L8.66634 4.97333L9.60634 4.03333L11.0197 5.44666L13.8463 2.62L14.7863 3.56L11.0263 7.33333ZM7.33301 4.66666H1.33301V6H7.33301V4.66666ZM13.9997 8.94L13.0597 8L11.333 9.72666L9.60634 8L8.66634 8.94L10.393 10.6667L8.66634 12.3933L9.60634 13.3333L11.333 11.6067L13.0597 13.3333L13.9997 12.3933L12.273 10.6667L13.9997 8.94ZM7.33301 10H1.33301V11.3333H7.33301V10Z"/></svg>
+                                    <span class="status__text">забронировано 1шт</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-comment">
+                    <p class="profile-comment__label">Комментарий:</p>
+                    <div class="profile-comment__text">Идем в Баджейскую до бутылочки</div>
+                </div>
+            </section>
+
+            <section class="profile-section">
+                <h2 class="section-title">Выданное снаряжение</h2>
+                <div class="product-list">
+                    <div class="product-card">
+                        <div class="product-card__image"></div>
+                        <div class="product-card__info">
+                            <div class="product-card__title-group">
+                                <h3 class="product-card__title"><a href="product.html" class="product-card__link">Название</a></h3>
+                                <div class="status status--issued">
+                                    <svg class="status__icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M11.0263 7.33333L8.66634 4.97333L9.60634 4.03333L11.0197 5.44666L13.8463 2.62L14.7863 3.56L11.0263 7.33333ZM7.33301 4.66666H1.33301V6H7.33301V4.66666ZM13.9997 8.94L13.0597 8L11.333 9.72666L9.60634 8L8.66634 8.94L10.393 10.6667L8.66634 12.3933L9.60634 13.3333L11.333 11.6067L13.0597 13.3333L13.9997 12.3933L12.273 10.6667L13.9997 8.94ZM7.33301 10H1.33301V11.3333H7.33301V10Z"/></svg>
+                                    <span class="status__text">выдано 1шт</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-comment">
+                    <p class="profile-comment__label">Комментарий:</p>
+                    <div class="profile-comment__text">Идем в Баджейскую до бутылочки</div>
+                </div>
+            </section>
+
+            <section class="profile-section">
+                <h2 class="section-title">История</h2>
+                <div class="table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Дата выдачи/сдачи</th>
+                                <th>Снаряжение</th>
+                                <th>Комментарий</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shortHistoryBody">
+                            <tr>
+                                <td>01.01.2025 / 15.01.2025</td>
+                                <td>Веревка 50м</td>
+                                <td>УТЛ Баджейский</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="btn-show-all" id="openHistoryModal">Посмотреть всю историю</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Модальное окно истории -->
+        <div class="modal" id="historyModal">
+            <div class="modal__content modal__content--large">
+                <button class="modal__close" id="closeHistoryModal">&times;</button>
+                <h2 class="modal__title">Полная история</h2>
+                <div class="table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Дата выдачи/сдачи</th>
+                                <th>Снаряжение</th>
+                                <th>Комментарий</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fullHistoryBody"></tbody>
+                    </table>
+                </div>
+                <button class="btn-apply" id="loadMoreBtn">Показать больше</button>
+            </div>
+        </div>
+    </div>
+    <script src="profile.js"></script>
+</body>
+</html>
