@@ -11,7 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Открытие модального окна
     filterBtn.addEventListener('click', () => {
         modal.classList.add('active');
-    });
+    }); 
+    
 
     // Закрытие модального окна
     const closeModalFunc = () => {
